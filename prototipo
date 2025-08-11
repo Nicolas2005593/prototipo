@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EsteriLoja - Control Reproductivo Canino</title>
+    <style>
+        :root {
+            --primary: #4ECDC4;
+            --secondary: #FF6B6B;
+            --dark: #1A535C;
+            --light: #F7FFF7;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--dark);
+            padding: 0.5rem;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        nav button.active, nav button:hover {
+            background-color: var(--primary);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .map-container {
+            height: 400px;
+            background: #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        .map-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6c757d;
+            font-weight: bold;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button[type="submit"] {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button[type="submit"]:hover {
+            background-color: var(--dark);
+        }
+        .confirmation {
+            text-align: center;
+            padding: 20px;
+            background-color: #d4edda;
+            border-radius: 8px;
+            color: #155724;
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--dark);
+            color: white;
+            margin-top: 30px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (min-width: 768px) {
+            form {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            <h1>EsteriLoja</h1>
+        </div>
+        <p>Control reproductivo canino ético y sostenible</p>
+    </header>
+    
+    <nav>
+        <button class="nav-btn active" data-target="mapa">Mapa</button>
+        <button class="nav-btn" data-target="reportar">Reportar</button>
+        <button class="nav-btn" data-target="agendar">Agendar</button>
+        <button class="nav-btn" data-target="educacion">Educación</button>
+    </nav>
+    
+    <div class="container">
+        <!-- Sección Mapa -->
+        <section id="mapa" class="section active">
+            <div class="card">
+                <h2>Brigadas Móviles en Tiempo Real</h2>
+                <p>Ubicación actual de nuestras unidades de esterilización</p>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        Mapa interactivo mostrando brigadas en El Valle, La Argelia y Centro
+                    </div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button style="background-color: var(--secondary);" id="findClinic">Encontrar brigada más cercana</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Reportar -->
+        <section id="reportar" class="section">
+            <div class="card">
+                <h2>Reportar Perra en Celo</h2>
+                <p>Ayúdanos a prevenir camadas no deseadas</p>
+                <form id="reportForm">
+                    <div class="full-width">
+                        <label for="location">Ubicación aproximada:</label>
+                        <input type="text" id="location" placeholder="Ej: Mercado Central, Parque San Sebastián" required>
+                    </div>
+                    
+                    <div>
+                        <label for="size">Tamaño del perro:</label>
+                        <select id="size" required>
+                            <option value="">Seleccionar</option>
+                            <option value="small">Pequeño</option>
+                            <option value="medium">Mediano</option>
+                            <option value="large">Grande</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="color">Color predominante:</label>
+                        <input type="text" id="color" placeholder="Ej: negro, blanco, marrón" required>
+                    </div>
+                    
+                    <div class="full-width">
+                        <label for="observations">Observaciones adicionales:</label>
+                        <textarea id="observations" rows="3" placeholder="Comportamiento, condición física, etc."></textarea>
+                    </div>
+                    
+                    <div class="full-width">
+                        <button type="submit">Enviar Reporte</button>
+                    </div>
+                </form>
+                <div id="reportConfirmation" class="confirmation">
+                    ¡Reporte enviado con éxito! Nuestro equipo se pondrá en contacto.
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Agendar -->
+        <section id="agendar" class="section">
+            <div class="card">
+                <h2>Agendar Esterilización</h2>
+                <p>Programa una cita gratuita para tu mascota</p>
+                <form id="appointmentForm">
+                    <div>
+                        <label for="name">Nombre del dueño:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div>
+                        <label for="phone">Teléfono:</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div>
+                        <label for="petName">Nombre de la mascota:</label>
+                        <input type="text" id="petName" required>
+                    </div>
+                    
+                    <div>
+                        <label for="species">Especie:</label>
+                        <select id="species" required>
+                            <option value="dog">Perro</option>
+                            <option value="cat">Gato</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="date">Fecha preferida:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <div>
+                        <label for="time">Hora preferida:</label>
+                        <select id="time" required>
+                            <option value="morning">Mañana (8:00-12:00)</option>
+                            <option value="afternoon">Tarde (14:00-17:00)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="full-width">
+                        <button type="submit">Solicitar Cita</button>
+                    </div>
+                </form>
+                <div id="appointmentConfirmation" class="confirmation">
+                    ¡Cita agendada con éxito! Recibirás una confirmación por SMS.
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección Educación -->
+        <section id="educacion" class="section">
+            <div class="card">
+                <h2>Educación en Tenencia Responsable</h2>
+                <div style="margin-top: 20px;">
+                    <h3>¿Por qué esterilizar?</h3>
+                    <ul style="margin: 15px 0 15px 20px;">
+                        <li>Previene camadas no deseadas y abandono</li>
+                        <li>Reduce riesgos de cáncer en mascotas</li>
+                        <li>Disminuye comportamientos agresivos</li>
+                        <li>Controla la población callejera</li>
+                    </ul>
+                    
+                    <h3>Próximos talleres:</h3>
+                    <div style="background: #e9f5ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <p><strong>Colegio Beatriz Cueva de Ayora</strong> - 25 Ago 2025, 10:00</p>
+                        <p>Taller para niños: "Cuidando a nuestros amigos de cuatro patas"</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button style="background-color: var(--dark); color: white; padding: 12px 20px;">
+                            Descargar Guía de Cuidados
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Programa EsteriLoja - Universidad Internacional de Loja</p>
+        <p>Contáctanos: esteriloja@uil.edu.ec | Tel: 072-345-678</p>
+    </footer>
+
+    <script>
+        // Navegación entre secciones
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remover clase activa de todos los botones
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Añadir clase activa al botón clickeado
+                button.classList.add('active');
+                
+                // Ocultar todas las secciones
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostrar sección objetivo
+                const target = button.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Manejo de formularios
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('reportConfirmation').style.display = 'block';
+            this.reset();
+            setTimeout(() => {
+                document.getElementById('reportConfirmation').style.display = 'none';
+            }, 5000);
+        });
+        
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('appointmentConfirmation').style.display = 'block';
+            this.reset();
+            setTimeout(() => {
+                document.getElementById('appointmentConfirmation').style.display = 'none';
+            }, 5000);
+        });
+        
+        // Simular geolocalización
+        document.getElementById('findClinic').addEventListener('click', function() {
+            alert("Brigada más cercana: Parque San Sebastián (a 850m)\nHorario: 8:00 - 16:00");
+        });
+    </script>
+</body>
+</html>
